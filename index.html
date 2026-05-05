@@ -1,0 +1,2204 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Progetto Azzurra Argentina · Master Plan Estratégico</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;0,700;1,400;1,500&family=Bodoni+Moda:ital,opsz,wght@0,6..96,400;0,6..96,500;0,6..96,700;0,6..96,900;1,6..96,400&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+:root{
+  --azzurro:#0066A2;
+  --azzurro-deep:#003D6B;
+  --azzurro-light:#4A9DD4;
+  --tricolore-green:#008C45;
+  --tricolore-red:#CD212A;
+  --argento-blue:#74ACDF;
+  --gold:#C9A961;
+  --gold-deep:#8B6F2E;
+  --paper:#F4EFE6;
+  --paper-warm:#EBE3D3;
+  --paper-deep:#DDD2BC;
+  --ink:#1A1A2E;
+  --ink-soft:#3D3D4E;
+  --shadow:rgba(26,26,46,0.12);
+  --grain:rgba(26,26,46,0.04);
+}
+*{margin:0;padding:0;box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{
+  font-family:'Inter',sans-serif;
+  background:var(--paper);
+  color:var(--ink);
+  line-height:1.6;
+  overflow-x:hidden;
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(0,102,162,0.04) 0%, transparent 40%),
+    radial-gradient(circle at 85% 90%, rgba(205,33,42,0.03) 0%, transparent 40%);
+}
+body::before{
+  content:'';
+  position:fixed;
+  inset:0;
+  background-image:url("data:image/svg+xml,%3Csvg viewBox='0 0 200 200' xmlns='http://www.w3.org/2000/svg'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 0.1 0 0 0 0 0.1 0 0 0 0 0.18 0 0 0 0.06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  pointer-events:none;
+  z-index:1;
+  opacity:0.6;
+  mix-blend-mode:multiply;
+}
+
+/* ============ NAVIGATION ============ */
+.nav{
+  position:fixed;
+  top:0;left:0;right:0;
+  z-index:100;
+  background:rgba(244,239,230,0.92);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid rgba(26,26,46,0.08);
+  padding:14px 40px;
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+}
+.nav-brand{
+  font-family:'Bodoni Moda',serif;
+  font-weight:900;
+  font-size:18px;
+  letter-spacing:0.08em;
+  display:flex;
+  align-items:center;
+  gap:12px;
+}
+.nav-brand-flag{
+  width:28px;height:18px;
+  background:linear-gradient(to right, var(--tricolore-green) 33.33%, #fff 33.33% 66.66%, var(--tricolore-red) 66.66%);
+  border:1px solid rgba(0,0,0,0.1);
+}
+.nav-links{
+  display:flex;
+  gap:32px;
+  font-size:11px;
+  letter-spacing:0.18em;
+  text-transform:uppercase;
+  font-weight:500;
+}
+.nav-links a{
+  color:var(--ink-soft);
+  text-decoration:none;
+  transition:color 0.3s;
+  position:relative;
+}
+.nav-links a:hover{color:var(--tricolore-red)}
+.nav-links a::after{
+  content:'';
+  position:absolute;
+  bottom:-4px;left:0;
+  width:0;height:1px;
+  background:var(--tricolore-red);
+  transition:width 0.3s;
+}
+.nav-links a:hover::after{width:100%}
+
+/* ============ HERO ============ */
+.hero{
+  position:relative;
+  min-height:100vh;
+  padding:120px 60px 60px;
+  display:grid;
+  grid-template-columns:1.4fr 1fr;
+  gap:60px;
+  align-items:center;
+  z-index:2;
+  overflow:hidden;
+}
+.hero::before{
+  content:'';
+  position:absolute;
+  top:0;right:0;
+  width:60%;height:100%;
+  background:linear-gradient(135deg, transparent 0%, rgba(0,102,162,0.05) 50%, rgba(0,61,107,0.08) 100%);
+  clip-path:polygon(20% 0, 100% 0, 100% 100%, 0% 100%);
+  z-index:-1;
+}
+.hero-stripe{
+  position:absolute;
+  top:90px;
+  left:0;
+  height:6px;
+  width:100%;
+  background:linear-gradient(to right,
+    var(--tricolore-green) 0%, var(--tricolore-green) 33.33%,
+    #fff 33.33%, #fff 66.66%,
+    var(--tricolore-red) 66.66%, var(--tricolore-red) 100%);
+  opacity:0.85;
+}
+.hero-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-bottom:28px;
+  display:flex;
+  gap:24px;
+  align-items:center;
+}
+.hero-meta::before{
+  content:'';
+  width:48px;height:1px;
+  background:var(--ink-soft);
+}
+.hero h1{
+  font-family:'Bodoni Moda',serif;
+  font-weight:900;
+  font-size:clamp(56px,8vw,128px);
+  line-height:0.92;
+  letter-spacing:-0.025em;
+  margin-bottom:32px;
+  color:var(--ink);
+}
+.hero h1 .azz{
+  color:var(--azzurro-deep);
+  font-style:italic;
+  display:block;
+  font-weight:500;
+}
+.hero h1 .arg{
+  display:block;
+  position:relative;
+}
+.hero h1 .arg::after{
+  content:'';
+  position:absolute;
+  bottom:8px;left:0;
+  width:120px;height:8px;
+  background:var(--tricolore-red);
+}
+.hero-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:24px;
+  font-weight:400;
+  color:var(--ink-soft);
+  max-width:580px;
+  margin-bottom:40px;
+  line-height:1.4;
+}
+.hero-stats{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:32px;
+  max-width:580px;
+  padding-top:32px;
+  border-top:1px solid rgba(26,26,46,0.15);
+}
+.stat-num{
+  font-family:'Bodoni Moda',serif;
+  font-size:48px;
+  font-weight:700;
+  color:var(--azzurro-deep);
+  line-height:1;
+}
+.stat-label{
+  font-size:10px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+  margin-top:8px;
+}
+
+.hero-visual{
+  position:relative;
+  height:600px;
+}
+.hero-card{
+  position:absolute;
+  background:#fff;
+  box-shadow:0 30px 80px var(--shadow), 0 0 0 1px rgba(26,26,46,0.04);
+  padding:24px;
+  font-size:12px;
+}
+.hero-card-1{
+  top:0;right:60px;
+  width:280px;
+  transform:rotate(-3deg);
+  z-index:3;
+}
+.hero-card-2{
+  top:180px;right:0;
+  width:240px;
+  transform:rotate(4deg);
+  z-index:2;
+  background:var(--azzurro-deep);
+  color:var(--paper);
+}
+.hero-card-3{
+  top:360px;right:80px;
+  width:260px;
+  transform:rotate(-2deg);
+  z-index:1;
+}
+.hero-card h4{
+  font-family:'Bodoni Moda',serif;
+  font-size:18px;
+  margin-bottom:12px;
+  font-weight:700;
+}
+.hero-card-2 h4{color:var(--gold)}
+.hero-card-meta{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  opacity:0.6;
+  margin-bottom:8px;
+}
+
+/* ============ SECTIONS ============ */
+section{
+  position:relative;
+  z-index:2;
+  padding:120px 60px;
+}
+.section-header{
+  display:grid;
+  grid-template-columns:auto 1fr;
+  gap:40px;
+  align-items:end;
+  margin-bottom:80px;
+  padding-bottom:24px;
+  border-bottom:1px solid rgba(26,26,46,0.15);
+}
+.section-num{
+  font-family:'Bodoni Moda',serif;
+  font-size:140px;
+  font-weight:900;
+  font-style:italic;
+  line-height:0.8;
+  color:var(--azzurro-deep);
+  opacity:0.95;
+}
+.section-title-block{padding-bottom:20px}
+.section-kicker{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--tricolore-red);
+  margin-bottom:12px;
+}
+.section-title{
+  font-family:'Bodoni Moda',serif;
+  font-size:clamp(40px,5vw,72px);
+  font-weight:700;
+  line-height:1;
+  letter-spacing:-0.02em;
+  margin-bottom:16px;
+}
+.section-subtitle{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:22px;
+  color:var(--ink-soft);
+  max-width:700px;
+}
+
+/* ============ CRISIS SECTION ============ */
+.crisis-grid{
+  display:grid;
+  grid-template-columns:1.2fr 1fr;
+  gap:60px;
+  align-items:start;
+}
+.crisis-narrative{
+  font-family:'Cormorant Garamond',serif;
+  font-size:20px;
+  line-height:1.6;
+  color:var(--ink-soft);
+}
+.crisis-narrative p{margin-bottom:24px}
+.crisis-narrative .drop{
+  font-family:'Bodoni Moda',serif;
+  font-size:80px;
+  font-weight:900;
+  float:left;
+  line-height:0.8;
+  margin:8px 12px 0 0;
+  color:var(--tricolore-red);
+}
+.crisis-narrative strong{
+  color:var(--ink);
+  font-weight:600;
+  font-style:normal;
+  font-family:'Inter',sans-serif;
+  font-size:0.9em;
+  background:linear-gradient(to bottom, transparent 60%, rgba(205,33,42,0.18) 60%);
+  padding:0 4px;
+}
+
+.crisis-stats{
+  background:var(--ink);
+  color:var(--paper);
+  padding:48px;
+  position:relative;
+}
+.crisis-stats::before{
+  content:'';
+  position:absolute;
+  top:-12px;left:48px;right:48px;
+  height:4px;
+  background:linear-gradient(to right,
+    var(--tricolore-green) 0% 33.33%,
+    #fff 33.33% 66.66%,
+    var(--tricolore-red) 66.66% 100%);
+}
+.crisis-stat{
+  padding:24px 0;
+  border-bottom:1px solid rgba(244,239,230,0.15);
+}
+.crisis-stat:last-child{border-bottom:none}
+.crisis-stat-num{
+  font-family:'Bodoni Moda',serif;
+  font-size:64px;
+  font-weight:900;
+  color:var(--gold);
+  line-height:1;
+}
+.crisis-stat-label{
+  font-size:13px;
+  margin-top:8px;
+  color:rgba(244,239,230,0.75);
+  letter-spacing:0.05em;
+}
+
+.timeline-fail{
+  margin-top:80px;
+  padding:48px;
+  background:#fff;
+  box-shadow:0 20px 60px var(--shadow);
+  position:relative;
+}
+.timeline-fail h3{
+  font-family:'Bodoni Moda',serif;
+  font-size:32px;
+  margin-bottom:8px;
+}
+.timeline-fail-sub{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  color:var(--ink-soft);
+  margin-bottom:40px;
+}
+.timeline-row{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:24px;
+  position:relative;
+}
+.timeline-row::before{
+  content:'';
+  position:absolute;
+  top:24px;
+  left:5%; right:5%;
+  height:2px;
+  background:linear-gradient(to right, var(--azzurro) 0%, var(--tricolore-red) 100%);
+  opacity:0.3;
+}
+.timeline-item{
+  position:relative;
+  text-align:center;
+  padding-top:60px;
+}
+.timeline-item::before{
+  content:'';
+  position:absolute;
+  top:16px;left:50%;
+  transform:translateX(-50%);
+  width:18px;height:18px;
+  border-radius:50%;
+  background:var(--tricolore-red);
+  border:4px solid var(--paper);
+  box-shadow:0 0 0 2px var(--tricolore-red);
+}
+.timeline-year{
+  font-family:'Bodoni Moda',serif;
+  font-size:36px;
+  font-weight:900;
+  color:var(--azzurro-deep);
+}
+.timeline-event{
+  font-size:13px;
+  color:var(--ink-soft);
+  margin-top:4px;
+}
+.timeline-detail{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  color:var(--tricolore-red);
+  margin-top:8px;
+  letter-spacing:0.1em;
+}
+
+/* ============ HISTORIA / ORIUNDI ============ */
+.oriundi-section{background:linear-gradient(180deg, var(--paper) 0%, var(--paper-warm) 100%)}
+.oriundi-grid{
+  display:grid;
+  grid-template-columns:repeat(5,1fr);
+  gap:24px;
+  margin-bottom:60px;
+}
+.oriundi-card{
+  background:#fff;
+  padding:24px 20px;
+  text-align:center;
+  border-top:3px solid var(--tricolore-green);
+  position:relative;
+  transition:transform 0.4s, box-shadow 0.4s;
+}
+.oriundi-card:nth-child(2){border-top-color:#aaa}
+.oriundi-card:nth-child(3){border-top-color:var(--tricolore-red)}
+.oriundi-card:nth-child(4){border-top-color:var(--gold)}
+.oriundi-card:nth-child(5){border-top-color:var(--azzurro)}
+.oriundi-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 20px 40px var(--shadow);
+}
+.oriundi-portrait{
+  width:90px;height:90px;
+  border-radius:50%;
+  margin:0 auto 16px;
+  background:linear-gradient(135deg, var(--azzurro-deep), var(--azzurro-light));
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:#fff;
+  font-family:'Bodoni Moda',serif;
+  font-size:28px;
+  font-weight:700;
+  position:relative;
+  overflow:hidden;
+}
+.oriundi-portrait::after{
+  content:'';
+  position:absolute;
+  inset:0;
+  background:radial-gradient(circle at 30% 30%, rgba(255,255,255,0.3), transparent 60%);
+}
+.oriundi-name{
+  font-family:'Bodoni Moda',serif;
+  font-size:18px;
+  font-weight:700;
+  margin-bottom:4px;
+}
+.oriundi-years{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.15em;
+  color:var(--ink-soft);
+  margin-bottom:12px;
+}
+.oriundi-trophy{
+  display:inline-block;
+  padding:4px 10px;
+  background:var(--gold);
+  color:#fff;
+  font-size:10px;
+  letter-spacing:0.1em;
+  text-transform:uppercase;
+  font-weight:600;
+}
+
+.oriundi-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-size:28px;
+  font-style:italic;
+  color:var(--ink);
+  text-align:center;
+  max-width:900px;
+  margin:60px auto 0;
+  padding:40px;
+  border-top:1px solid rgba(26,26,46,0.15);
+  border-bottom:1px solid rgba(26,26,46,0.15);
+  position:relative;
+  line-height:1.4;
+}
+.oriundi-quote::before{
+  content:'"';
+  position:absolute;
+  top:-20px;left:50%;
+  transform:translateX(-50%);
+  background:var(--paper-warm);
+  padding:0 20px;
+  font-family:'Bodoni Moda',serif;
+  font-size:80px;
+  color:var(--tricolore-red);
+  line-height:1;
+}
+.oriundi-quote-author{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  font-style:normal;
+  color:var(--ink-soft);
+  display:block;
+  margin-top:16px;
+}
+
+/* ============ CANTERAS ============ */
+.canteras-section{background:var(--ink);color:var(--paper)}
+.canteras-section .section-num{color:var(--gold)}
+.canteras-section .section-title{color:var(--paper)}
+.canteras-section .section-kicker{color:var(--gold)}
+.canteras-section .section-subtitle{color:rgba(244,239,230,0.7)}
+.canteras-section .section-header{border-bottom-color:rgba(244,239,230,0.15)}
+
+.canteras-grid{
+  display:grid;
+  grid-template-columns:repeat(4,1fr);
+  gap:20px;
+  margin-bottom:60px;
+}
+.cantera-card{
+  background:rgba(244,239,230,0.04);
+  border:1px solid rgba(244,239,230,0.1);
+  padding:32px 24px;
+  position:relative;
+  transition:all 0.4s;
+}
+.cantera-card:hover{
+  background:rgba(244,239,230,0.07);
+  border-color:var(--gold);
+  transform:translateY(-4px);
+}
+.cantera-rank{
+  position:absolute;
+  top:16px;right:16px;
+  font-family:'Bodoni Moda',serif;
+  font-size:48px;
+  font-weight:900;
+  color:var(--gold);
+  opacity:0.4;
+  line-height:1;
+}
+.cantera-name{
+  font-family:'Bodoni Moda',serif;
+  font-size:24px;
+  font-weight:700;
+  margin-bottom:8px;
+  color:var(--paper);
+}
+.cantera-subname{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:24px;
+}
+.cantera-stat{
+  display:flex;
+  justify-content:space-between;
+  align-items:baseline;
+  padding:8px 0;
+  border-bottom:1px solid rgba(244,239,230,0.08);
+  font-size:13px;
+}
+.cantera-stat:last-child{border-bottom:none}
+.cantera-stat-val{
+  font-family:'Bodoni Moda',serif;
+  font-size:18px;
+  font-weight:700;
+  color:var(--paper);
+}
+.cantera-icon{
+  width:40px;height:40px;
+  border-radius:50%;
+  background:var(--azzurro);
+  display:inline-block;
+  margin-bottom:16px;
+}
+
+/* ============ DIASPORA / POLITICA ============ */
+.diaspora-section{
+  background:linear-gradient(180deg, var(--paper-warm) 0%, var(--paper) 100%);
+  position:relative;
+  overflow:hidden;
+}
+.diaspora-grid{
+  display:grid;
+  grid-template-columns:1fr 1.2fr;
+  gap:80px;
+  align-items:start;
+}
+.big-stat{
+  background:#fff;
+  padding:60px 40px;
+  text-align:center;
+  box-shadow:0 30px 80px var(--shadow);
+  position:relative;
+  margin-bottom:40px;
+}
+.big-stat::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:6px;
+  background:linear-gradient(to right,
+    var(--tricolore-green) 0% 33.33%,
+    #fff 33.33% 66.66%,
+    var(--tricolore-red) 66.66% 100%);
+}
+.big-stat-num{
+  font-family:'Bodoni Moda',serif;
+  font-size:120px;
+  font-weight:900;
+  line-height:0.9;
+  color:var(--azzurro-deep);
+  letter-spacing:-0.04em;
+}
+.big-stat-num .small{font-size:0.4em; vertical-align:top}
+.big-stat-label{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:24px;
+  color:var(--ink-soft);
+  margin-top:8px;
+}
+
+.diaspora-mini-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:16px;
+}
+.mini-stat{
+  background:#fff;
+  padding:24px;
+  border-left:4px solid var(--tricolore-red);
+}
+.mini-stat:nth-child(2){border-left-color:var(--tricolore-green)}
+.mini-stat:nth-child(3){border-left-color:var(--azzurro-deep)}
+.mini-stat:nth-child(4){border-left-color:var(--gold)}
+.mini-stat-num{
+  font-family:'Bodoni Moda',serif;
+  font-size:36px;
+  font-weight:700;
+  color:var(--ink);
+  line-height:1;
+}
+.mini-stat-label{
+  font-size:12px;
+  color:var(--ink-soft);
+  margin-top:8px;
+  line-height:1.4;
+}
+
+/* ============ STAKEHOLDERS ============ */
+.stakeholders-grid{
+  display:grid;
+  grid-template-columns:repeat(2,1fr);
+  gap:32px;
+}
+.stakeholder-card{
+  background:#fff;
+  padding:40px;
+  position:relative;
+  border-top:6px solid var(--azzurro-deep);
+  transition:transform 0.4s, box-shadow 0.4s;
+}
+.stakeholder-card:nth-child(2){border-top-color:var(--tricolore-red)}
+.stakeholder-card:nth-child(3){border-top-color:var(--tricolore-green)}
+.stakeholder-card:nth-child(4){border-top-color:var(--gold)}
+.stakeholder-card:nth-child(5){border-top-color:var(--ink)}
+.stakeholder-card:nth-child(6){border-top-color:var(--azzurro-light)}
+.stakeholder-card:hover{
+  transform:translateY(-8px);
+  box-shadow:0 30px 60px var(--shadow);
+}
+.stakeholder-header{
+  display:flex;
+  align-items:center;
+  gap:20px;
+  margin-bottom:24px;
+  padding-bottom:20px;
+  border-bottom:1px solid rgba(26,26,46,0.1);
+}
+.stakeholder-icon{
+  width:64px;height:64px;
+  border-radius:50%;
+  background:var(--paper-warm);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  font-size:28px;
+  flex-shrink:0;
+}
+.stakeholder-name{
+  font-family:'Bodoni Moda',serif;
+  font-size:24px;
+  font-weight:700;
+}
+.stakeholder-role{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--ink-soft);
+}
+.stakeholder-card h5{
+  font-family:'Bodoni Moda',serif;
+  font-size:14px;
+  letter-spacing:0.05em;
+  text-transform:uppercase;
+  color:var(--tricolore-red);
+  margin-bottom:12px;
+  margin-top:20px;
+}
+.stakeholder-card h5:first-of-type{margin-top:0}
+.stakeholder-list{
+  list-style:none;
+  padding:0;
+}
+.stakeholder-list li{
+  padding:8px 0 8px 24px;
+  position:relative;
+  font-size:14px;
+  color:var(--ink-soft);
+  line-height:1.5;
+}
+.stakeholder-list li::before{
+  content:'→';
+  position:absolute;
+  left:0;
+  color:var(--azzurro-deep);
+  font-weight:700;
+}
+
+/* ============ TIMELINE GANTT ============ */
+.gantt-section{background:var(--ink);color:var(--paper)}
+.gantt-section .section-num{color:var(--gold)}
+.gantt-section .section-title{color:var(--paper)}
+.gantt-section .section-kicker{color:var(--gold)}
+.gantt-section .section-subtitle{color:rgba(244,239,230,0.7)}
+.gantt-section .section-header{border-bottom-color:rgba(244,239,230,0.15)}
+
+.gantt-container{
+  background:rgba(244,239,230,0.04);
+  border:1px solid rgba(244,239,230,0.1);
+  padding:40px;
+  overflow-x:auto;
+}
+.gantt-header{
+  display:grid;
+  grid-template-columns:240px repeat(48,1fr);
+  gap:1px;
+  margin-bottom:8px;
+}
+.gantt-header-cell{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;
+  letter-spacing:0.1em;
+  text-align:center;
+  color:rgba(244,239,230,0.5);
+  padding:6px 2px;
+  border-bottom:1px solid rgba(244,239,230,0.1);
+}
+.gantt-header-cell.year{
+  background:rgba(201,169,97,0.15);
+  color:var(--gold);
+  font-weight:700;
+}
+.gantt-row{
+  display:grid;
+  grid-template-columns:240px repeat(48,1fr);
+  gap:1px;
+  padding:10px 0;
+  border-bottom:1px solid rgba(244,239,230,0.06);
+  align-items:center;
+}
+.gantt-task{
+  padding:0 16px;
+  font-size:13px;
+  color:var(--paper);
+  display:flex;
+  align-items:center;
+  gap:8px;
+}
+.gantt-phase{
+  font-family:'JetBrains Mono',monospace;
+  font-size:9px;
+  padding:2px 6px;
+  background:var(--azzurro);
+  color:#fff;
+  letter-spacing:0.1em;
+}
+.gantt-phase.f2{background:var(--tricolore-green)}
+.gantt-phase.f3{background:var(--gold);color:var(--ink)}
+.gantt-phase.f4{background:var(--tricolore-red)}
+.gantt-bar{
+  height:22px;
+  background:linear-gradient(to right, var(--azzurro) 0%, var(--azzurro-light) 100%);
+  border-radius:2px;
+  position:relative;
+  cursor:pointer;
+  transition:transform 0.2s;
+}
+.gantt-bar:hover{transform:scaleY(1.15)}
+.gantt-bar.f2{background:linear-gradient(to right, var(--tricolore-green), #4FB373)}
+.gantt-bar.f3{background:linear-gradient(to right, var(--gold-deep), var(--gold))}
+.gantt-bar.f4{background:linear-gradient(to right, var(--tricolore-red), #E85560)}
+
+/* ============ BUDGET ============ */
+.budget-grid{
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  gap:60px;
+  align-items:start;
+}
+.budget-total{
+  background:#fff;
+  padding:48px;
+  text-align:center;
+  box-shadow:0 30px 80px var(--shadow);
+  position:relative;
+}
+.budget-total::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:6px;
+  background:linear-gradient(to right,
+    var(--tricolore-green) 0% 33.33%,
+    #fff 33.33% 66.66%,
+    var(--tricolore-red) 66.66% 100%);
+}
+.budget-total-num{
+  font-family:'Bodoni Moda',serif;
+  font-size:96px;
+  font-weight:900;
+  color:var(--azzurro-deep);
+  line-height:1;
+  letter-spacing:-0.04em;
+}
+.budget-total-curr{
+  font-size:32px;
+  vertical-align:top;
+  margin-right:8px;
+  color:var(--ink-soft);
+}
+.budget-total-label{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:22px;
+  color:var(--ink-soft);
+  margin-top:12px;
+}
+.budget-period{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--tricolore-red);
+  margin-top:24px;
+  padding-top:24px;
+  border-top:1px solid rgba(26,26,46,0.1);
+}
+
+.budget-breakdown{
+  background:#fff;
+  padding:40px;
+  box-shadow:0 20px 60px var(--shadow);
+}
+.budget-breakdown h3{
+  font-family:'Bodoni Moda',serif;
+  font-size:24px;
+  margin-bottom:24px;
+  padding-bottom:16px;
+  border-bottom:2px solid var(--ink);
+}
+.budget-line{
+  display:grid;
+  grid-template-columns:1fr auto;
+  align-items:center;
+  padding:16px 0;
+  border-bottom:1px solid rgba(26,26,46,0.08);
+}
+.budget-line-label{
+  font-size:14px;
+}
+.budget-line-label-main{
+  font-weight:600;
+  color:var(--ink);
+  display:block;
+}
+.budget-line-label-sub{
+  font-size:11px;
+  color:var(--ink-soft);
+  margin-top:2px;
+}
+.budget-line-val{
+  font-family:'Bodoni Moda',serif;
+  font-size:22px;
+  font-weight:700;
+  color:var(--azzurro-deep);
+}
+.budget-bar{
+  grid-column:1 / -1;
+  height:4px;
+  background:rgba(0,102,162,0.1);
+  margin-top:8px;
+  position:relative;
+  overflow:hidden;
+}
+.budget-bar-fill{
+  position:absolute;
+  top:0;left:0;
+  height:100%;
+  background:linear-gradient(to right, var(--azzurro-deep), var(--azzurro-light));
+}
+
+/* ============ POLITICAL BENEFIT ============ */
+.political-section{
+  background:
+    linear-gradient(135deg, rgba(0,140,69,0.05) 0%, transparent 35%),
+    linear-gradient(225deg, rgba(205,33,42,0.05) 0%, transparent 35%),
+    var(--paper);
+}
+.melloni-card{
+  background:#fff;
+  padding:60px;
+  margin-bottom:60px;
+  box-shadow:0 30px 80px var(--shadow);
+  display:grid;
+  grid-template-columns:200px 1fr;
+  gap:60px;
+  align-items:center;
+  position:relative;
+  border-left:8px solid var(--tricolore-green);
+}
+.melloni-portrait{
+  width:200px;
+  height:200px;
+  border-radius:50%;
+  background:linear-gradient(135deg, var(--ink) 0%, var(--ink-soft) 100%);
+  display:flex;
+  align-items:center;
+  justify-content:center;
+  color:var(--gold);
+  font-family:'Bodoni Moda',serif;
+  font-size:72px;
+  font-weight:900;
+  position:relative;
+  overflow:hidden;
+}
+.melloni-portrait::before{
+  content:'';
+  position:absolute;
+  inset:-2px;
+  border-radius:50%;
+  background:linear-gradient(135deg,
+    var(--tricolore-green) 0% 33.33%,
+    #fff 33.33% 66.66%,
+    var(--tricolore-red) 66.66% 100%);
+  z-index:-1;
+}
+.melloni-info h3{
+  font-family:'Bodoni Moda',serif;
+  font-size:48px;
+  font-weight:900;
+  margin-bottom:8px;
+  letter-spacing:-0.02em;
+}
+.melloni-info-role{
+  font-family:'JetBrains Mono',monospace;
+  font-size:11px;
+  letter-spacing:0.2em;
+  text-transform:uppercase;
+  color:var(--tricolore-red);
+  margin-bottom:20px;
+}
+.melloni-quote{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:22px;
+  color:var(--ink-soft);
+  line-height:1.4;
+  border-left:3px solid var(--gold);
+  padding-left:24px;
+}
+
+.benefits-grid{
+  display:grid;
+  grid-template-columns:repeat(3,1fr);
+  gap:24px;
+}
+.benefit-card{
+  background:#fff;
+  padding:32px;
+  border-top:4px solid var(--tricolore-green);
+  position:relative;
+}
+.benefit-card:nth-child(2){border-top-color:#fff;border-top-width:0;border-top:4px solid #ddd}
+.benefit-card:nth-child(3){border-top-color:var(--tricolore-red)}
+.benefit-card:nth-child(4){border-top-color:var(--azzurro-deep)}
+.benefit-card:nth-child(5){border-top-color:var(--gold)}
+.benefit-card:nth-child(6){border-top-color:var(--ink)}
+.benefit-num{
+  font-family:'Bodoni Moda',serif;
+  font-size:64px;
+  font-weight:900;
+  font-style:italic;
+  color:var(--paper-deep);
+  line-height:0.8;
+  margin-bottom:16px;
+}
+.benefit-card h4{
+  font-family:'Bodoni Moda',serif;
+  font-size:22px;
+  margin-bottom:12px;
+  color:var(--ink);
+}
+.benefit-card p{
+  font-size:14px;
+  color:var(--ink-soft);
+  line-height:1.6;
+}
+
+/* ============ FOOTER ============ */
+footer{
+  background:var(--ink);
+  color:var(--paper);
+  padding:80px 60px 40px;
+  position:relative;
+  overflow:hidden;
+}
+footer::before{
+  content:'';
+  position:absolute;
+  top:0;left:0;right:0;
+  height:6px;
+  background:linear-gradient(to right,
+    var(--tricolore-green) 0% 33.33%,
+    #fff 33.33% 66.66%,
+    var(--tricolore-red) 66.66% 100%);
+}
+.footer-grid{
+  display:grid;
+  grid-template-columns:2fr 1fr 1fr;
+  gap:60px;
+  margin-bottom:60px;
+}
+.footer-title{
+  font-family:'Bodoni Moda',serif;
+  font-size:48px;
+  font-weight:900;
+  line-height:1;
+  margin-bottom:16px;
+  color:var(--gold);
+}
+.footer-tagline{
+  font-family:'Cormorant Garamond',serif;
+  font-style:italic;
+  font-size:20px;
+  color:rgba(244,239,230,0.7);
+  max-width:480px;
+}
+.footer-col h5{
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.3em;
+  text-transform:uppercase;
+  color:var(--gold);
+  margin-bottom:16px;
+}
+.footer-col ul{list-style:none}
+.footer-col li{
+  font-size:13px;
+  color:rgba(244,239,230,0.7);
+  padding:6px 0;
+}
+.footer-bottom{
+  padding-top:40px;
+  border-top:1px solid rgba(244,239,230,0.1);
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  font-family:'JetBrains Mono',monospace;
+  font-size:10px;
+  letter-spacing:0.2em;
+  color:rgba(244,239,230,0.4);
+}
+
+/* ============ FLOW DIAGRAM SVG ============ */
+.flow-section{padding-top:60px}
+.flow-container{
+  background:#fff;
+  padding:48px;
+  box-shadow:0 20px 60px var(--shadow);
+  margin-top:40px;
+}
+.flow-container h3{
+  font-family:'Bodoni Moda',serif;
+  font-size:32px;
+  margin-bottom:8px;
+}
+.flow-container .section-subtitle{
+  font-size:18px;
+  margin-bottom:32px;
+}
+
+/* RESPONSIVENESS */
+@media (max-width:1100px){
+  .hero{grid-template-columns:1fr; padding-top:140px}
+  .hero-visual{height:480px; margin-top:40px}
+  .crisis-grid,.diaspora-grid,.budget-grid{grid-template-columns:1fr}
+  .stakeholders-grid,.benefits-grid,.canteras-grid{grid-template-columns:1fr 1fr}
+  .oriundi-grid{grid-template-columns:repeat(3,1fr)}
+  .timeline-row{grid-template-columns:repeat(2,1fr); gap:40px}
+  .timeline-row::before{display:none}
+  .melloni-card{grid-template-columns:1fr; text-align:center}
+  .melloni-portrait{margin:0 auto}
+  .melloni-quote{border-left:none; border-top:3px solid var(--gold); padding-left:0; padding-top:24px}
+  .footer-grid{grid-template-columns:1fr}
+}
+@media (max-width:700px){
+  section,.hero{padding:80px 24px}
+  .nav{padding:12px 24px}
+  .nav-links{display:none}
+  .stakeholders-grid,.benefits-grid,.canteras-grid,.oriundi-grid{grid-template-columns:1fr}
+  .section-header{grid-template-columns:1fr; gap:16px}
+  .section-num{font-size:80px}
+}
+</style>
+</head>
+<body>
+
+<!-- NAVIGATION -->
+<nav class="nav">
+  <div class="nav-brand">
+    <span class="nav-brand-flag"></span>
+    PROGETTO AZZURRA · ARGENTINA
+  </div>
+  <div class="nav-links">
+    <a href="#crisis">01 · La Crisi</a>
+    <a href="#historia">02 · Oriundi</a>
+    <a href="#canteras">03 · Canteras</a>
+    <a href="#stakeholders">04 · Alianzas</a>
+    <a href="#operativa">05 · Operativa</a>
+    <a href="#timeline">06 · Timeline</a>
+    <a href="#budget">07 · Budget</a>
+    <a href="#politica">08 · Política</a>
+  </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+  <div class="hero-stripe"></div>
+  <div class="hero-content">
+    <div class="hero-meta">
+      <span>MASTER PLAN · v.1.0</span>
+      <span>2026 — 2034</span>
+      <span>CONFIDENZIALE</span>
+    </div>
+    <h1>
+      <span class="azz">Rinascita</span>
+      <span class="arg">Azzurra.</span>
+    </h1>
+    <p class="hero-tagline">
+      Un semillero estratégico de jugadores y jugadoras juveniles en Argentina, para abastecer a la <em>Nazionale Italiana</em> y devolverle a la Azzurra su lugar entre las potencias mundiales del fútbol.
+    </p>
+    <div class="hero-stats">
+      <div>
+        <div class="stat-num">25M</div>
+        <div class="stat-label">Descendientes italianos en Argentina</div>
+      </div>
+      <div>
+        <div class="stat-num">1.5M</div>
+        <div class="stat-label">Ya con ciudadanía italiana</div>
+      </div>
+      <div>
+        <div class="stat-num">3</div>
+        <div class="stat-label">Mundiales sin clasificar</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="hero-visual">
+    <div class="hero-card hero-card-1">
+      <div class="hero-card-meta">DOSSIER · 01</div>
+      <h4>Italia, fuera del Mundial 2026</h4>
+      <p style="font-size:13px; color:#3D3D4E; line-height:1.5">Cuatro veces campeona del mundo. Tres ediciones consecutivas sin disputar el torneo. La crisis del calcio exige soluciones estructurales.</p>
+    </div>
+    <div class="hero-card hero-card-2">
+      <div class="hero-card-meta" style="color:#C9A961">PROPUESTA · 02</div>
+      <h4>Semillero argentino</h4>
+      <p style="font-size:13px; color:rgba(244,239,230,0.85); line-height:1.5">Captación temprana de chicos y chicas con linaje italiano. Identidad construida desde la niñez. Pasaporte azul desde la cuna.</p>
+    </div>
+    <div class="hero-card hero-card-3">
+      <div class="hero-card-meta">RÉDITO · 03</div>
+      <h4>Beneficio político</h4>
+      <p style="font-size:13px; color:#3D3D4E; line-height:1.5">Captación de votantes italianos en el exterior, posicionamiento del gobierno Meloni y consolidación del soft-power italiano en Sudamérica.</p>
+    </div>
+  </div>
+</section>
+
+<!-- CRISIS SECTION -->
+<section id="crisis">
+  <div class="section-header">
+    <div class="section-num">01</div>
+    <div class="section-title-block">
+      <div class="section-kicker">Diagnóstico · La Crisi</div>
+      <h2 class="section-title">Il Terzo Apocalisse</h2>
+      <p class="section-subtitle">Tres mundiales sin clasificar. Una nación de cuatro estrellas que no encuentra delanteros, ni identidad, ni futuro.</p>
+    </div>
+  </div>
+
+  <div class="crisis-grid">
+    <div class="crisis-narrative">
+      <p>
+        <span class="drop">L</span>a Gazzetta dello Sport tituló <strong>"Il Terzo Apocalisse"</strong> tras la eliminación frente a Bosnia en marzo de 2026. Italia, cuatro veces campeona del mundo, no clasifica a un Mundial desde Brasil 2014 y no supera la fase de grupos desde la consagración de 2006.
+      </p>
+      <p>
+        Las causas son sistémicas: <strong>los clubes italianos no debutan a sus jóvenes</strong>. Mientras España promueve titulares con 17 o 18 años, en Italia el debut llega a los 22 o 23. La Serie A perdió hegemonía económica, ningún equipo italiano ganó la Champions desde el Inter de 2010, y la formación se estancó.
+      </p>
+      <p>
+        El propio entrenador Gennaro Gattuso reconoció el descalabro. La Federación necesita repensar el modelo de captación, abrirse a los <strong>oriundi</strong> con identidad construida y mirar a Sudamérica, históricamente la usina más prolífica de talento mundial.
+      </p>
+      <p>
+        Hoy Italia ya cuenta con un caso testigo: <strong>Mateo Retegui</strong>, nacido en San Fernando, Argentina, hoy delantero titular de la Azzurra. La pregunta no es si el modelo funciona, sino cómo se sistematiza para producir <em>diez Retegui más</em>.
+      </p>
+    </div>
+
+    <div class="crisis-stats">
+      <div class="crisis-stat">
+        <div class="crisis-stat-num">2006</div>
+        <div class="crisis-stat-label">Última Copa del Mundo levantada por Italia. Hace 20 años.</div>
+      </div>
+      <div class="crisis-stat">
+        <div class="crisis-stat-num">2014</div>
+        <div class="crisis-stat-label">Último Mundial disputado. Eliminación en fase de grupos.</div>
+      </div>
+      <div class="crisis-stat">
+        <div class="crisis-stat-num">0/3</div>
+        <div class="crisis-stat-label">Repechajes ganados: Suecia 2018, Macedonia 2022, Bosnia 2026.</div>
+      </div>
+      <div class="crisis-stat">
+        <div class="crisis-stat-num">23</div>
+        <div class="crisis-stat-label">Edad promedio de debut de los jóvenes en Serie A.</div>
+      </div>
+    </div>
+  </div>
+
+  <div class="timeline-fail">
+    <h3>Cronología del descenso</h3>
+    <p class="timeline-fail-sub">El recorrido de la Azzurra desde su última gloria hasta el presente.</p>
+    <div class="timeline-row">
+      <div class="timeline-item">
+        <div class="timeline-year">2006</div>
+        <div class="timeline-event">Campeona del Mundo</div>
+        <div class="timeline-detail">VS FRANCIA · BERLÍN</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2018</div>
+        <div class="timeline-event">Eliminada por Suecia</div>
+        <div class="timeline-detail">REPECHAJE · 0-1</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2022</div>
+        <div class="timeline-event">Eliminada por Macedonia</div>
+        <div class="timeline-detail">REPECHAJE · 0-1</div>
+      </div>
+      <div class="timeline-item">
+        <div class="timeline-year">2026</div>
+        <div class="timeline-event">Eliminada por Bosnia</div>
+        <div class="timeline-detail">REPECHAJE · 1-1 (1-4 PEN)</div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HISTORIA / ORIUNDI -->
+<section id="historia" class="oriundi-section">
+  <div class="section-header">
+    <div class="section-num">02</div>
+    <div class="section-title-block">
+      <div class="section-kicker">Antecedente histórico · Gli Oriundi</div>
+      <h2 class="section-title">El precedente argentino</h2>
+      <p class="section-subtitle">Veinticuatro argentinos vistieron la camiseta azzurra. Cinco de ellos fueron campeones del mundo. La política de los oriundi no es nueva: es la receta histórica de Italia.</p>
+    </div>
+  </div>
+
+  <div class="oriundi-grid">
+    <div class="oriundi-card">
+      <div class="oriundi-portrait">RO</div>
+      <div class="oriundi-name">Raimundo Orsi</div>
+      <div class="oriundi-years">1929 — 1935</div>
+      <div class="oriundi-trophy">Mundial 1934</div>
+    </div>
+    <div class="oriundi-card">
+      <div class="oriundi-portrait" style="background:linear-gradient(135deg, var(--ink), var(--ink-soft))">LM</div>
+      <div class="oriundi-name">Luis Monti</div>
+      <div class="oriundi-years">1932 — 1936</div>
+      <div class="oriundi-trophy">Mundial 1934</div>
+    </div>
+    <div class="oriundi-card">
+      <div class="oriundi-portrait" style="background:linear-gradient(135deg, var(--tricolore-red), #E85560)">EG</div>
+      <div class="oriundi-name">Enrique Guaita</div>
+      <div class="oriundi-years">1933 — 1935</div>
+      <div class="oriundi-trophy">Mundial 1934</div>
+    </div>
+    <div class="oriundi-card">
+      <div class="oriundi-portrait" style="background:linear-gradient(135deg, var(--gold-deep), var(--gold))">MC</div>
+      <div class="oriundi-name">Mauro Camoranesi</div>
+      <div class="oriundi-years">2003 — 2010</div>
+      <div class="oriundi-trophy">Mundial 2006</div>
+    </div>
+    <div class="oriundi-card">
+      <div class="oriundi-portrait">MR</div>
+      <div class="oriundi-name">Mateo Retegui</div>
+      <div class="oriundi-years">2023 — Actualidad</div>
+      <div class="oriundi-trophy" style="background:var(--azzurro-deep)">Titular Azzurra</div>
+    </div>
+  </div>
+
+  <div class="oriundi-quote">
+    Italia no se sonroja al convertir sus Oriundi en campeones del mundo. La diferencia con el pasado es que hoy podemos <em>industrializar</em> ese proceso desde la cuna, en vez de improvisarlo a último momento.
+    <span class="oriundi-quote-author">— Tesis fundacional · Progetto Azzurra Argentina</span>
+  </div>
+</section>
+
+<!-- CANTERAS -->
+<section id="canteras" class="canteras-section">
+  <div class="section-header">
+    <div class="section-num">03</div>
+    <div class="section-title-block">
+      <div class="section-kicker">Materia prima · Argentina formadora</div>
+      <h2 class="section-title">El semillero del mundo</h2>
+      <p class="section-subtitle">Argentina aporta 15 clubes al Top 100 del CIES, más que cualquier otro país. Tres en el Top 10. Los predios donde se forman los talentos ya existen — solo hay que sembrar identidad italiana en ellos.</p>
+    </div>
+  </div>
+
+  <div class="canteras-grid">
+    <div class="cantera-card">
+      <div class="cantera-rank">3°</div>
+      <div class="cantera-name">River Plate</div>
+      <div class="cantera-subname">El Monumental · Núñez</div>
+      <div class="cantera-stat"><span>Jugadores formados activos</span><span class="cantera-stat-val">97</span></div>
+      <div class="cantera-stat"><span>En Top 5 ligas europeas</span><span class="cantera-stat-val">51</span></div>
+      <div class="cantera-stat"><span>Ranking CIES 2025</span><span class="cantera-stat-val">3°</span></div>
+      <div class="cantera-stat"><span>Valor de mercado</span><span class="cantera-stat-val">€857M</span></div>
+    </div>
+    <div class="cantera-card">
+      <div class="cantera-rank">5°</div>
+      <div class="cantera-name">Boca Juniors</div>
+      <div class="cantera-subname">Boca Predio · Ezeiza</div>
+      <div class="cantera-stat"><span>Jugadores formados activos</span><span class="cantera-stat-val">93</span></div>
+      <div class="cantera-stat"><span>Ranking CIES 2025</span><span class="cantera-stat-val">5°</span></div>
+      <div class="cantera-stat"><span>Valor de mercado</span><span class="cantera-stat-val">€493M</span></div>
+      <div class="cantera-stat"><span>Histórico oriundi</span><span class="cantera-stat-val">+++</span></div>
+    </div>
+    <div class="cantera-card">
+      <div class="cantera-rank">10°</div>
+      <div class="cantera-name">Vélez Sarsfield</div>
+      <div class="cantera-subname">Liniers</div>
+      <div class="cantera-stat"><span>Jugadores formados</span><span class="cantera-stat-val">63</span></div>
+      <div class="cantera-stat"><span>Ranking CIES 2025</span><span class="cantera-stat-val">10°</span></div>
+      <div class="cantera-stat"><span>Identidad táctica</span><span class="cantera-stat-val">★★★★</span></div>
+      <div class="cantera-stat"><span>Tradición tana</span><span class="cantera-stat-val">Alta</span></div>
+    </div>
+    <div class="cantera-card">
+      <div class="cantera-rank">14°</div>
+      <div class="cantera-name">Racing Club</div>
+      <div class="cantera-subname">Avellaneda</div>
+      <div class="cantera-stat"><span>Predio</span><span class="cantera-stat-val">Tita</span></div>
+      <div class="cantera-stat"><span>Comunidad italiana</span><span class="cantera-stat-val">Alta</span></div>
+      <div class="cantera-stat"><span>Capacidad scouting</span><span class="cantera-stat-val">★★★★</span></div>
+      <div class="cantera-stat"><span>Estatus regional</span><span class="cantera-stat-val">Top</span></div>
+    </div>
+  </div>
+
+  <div class="canteras-grid" style="margin-bottom:0">
+    <div class="cantera-card">
+      <div class="cantera-rank">21°</div>
+      <div class="cantera-name">Independiente</div>
+      <div class="cantera-subname">Avellaneda</div>
+      <div class="cantera-stat"><span>Tradición formadora</span><span class="cantera-stat-val">★★★★</span></div>
+      <div class="cantera-stat"><span>Comunidad ítalo</span><span class="cantera-stat-val">Muy alta</span></div>
+      <div class="cantera-stat"><span>Predio Villa Domínico</span><span class="cantera-stat-val">Activo</span></div>
+      <div class="cantera-stat"><span>Marca histórica</span><span class="cantera-stat-val">Rey de Copas</span></div>
+    </div>
+    <div class="cantera-card">
+      <div class="cantera-rank">28°</div>
+      <div class="cantera-name">Newell's Old Boys</div>
+      <div class="cantera-subname">Rosario · Cuna de Messi</div>
+      <div class="cantera-stat"><span>Talento por kilómetro²</span><span class="cantera-stat-val">★★★★★</span></div>
+      <div class="cantera-stat"><span>Población italiana</span><span class="cantera-stat-val">62%</span></div>
+      <div class="cantera-stat"><span>Predio Bella Vista</span><span class="cantera-stat-val">Activo</span></div>
+      <div class="cantera-stat"><span>Histórico</span><span class="cantera-stat-val">Bielsa-Pochettino</span></div>
+    </div>
+    <div class="cantera-card">
+      <div class="cantera-rank">35°</div>
+      <div class="cantera-name">Rosario Central</div>
+      <div class="cantera-subname">Rosario</div>
+      <div class="cantera-stat"><span>Población italiana</span><span class="cantera-stat-val">62%</span></div>
+      <div class="cantera-stat"><span>Inferiores</span><span class="cantera-stat-val">Históricas</span></div>
+      <div class="cantera-stat"><span>Capacidad regional</span><span class="cantera-stat-val">Litoral</span></div>
+      <div class="cantera-stat"><span>Espíritu canalla</span><span class="cantera-stat-val">★★★★</span></div>
+    </div>
+    <div class="cantera-card">
+      <div class="cantera-rank">42°</div>
+      <div class="cantera-name">Estudiantes LP</div>
+      <div class="cantera-subname">La Plata · Pincharrata</div>
+      <div class="cantera-stat"><span>Inferiores</span><span class="cantera-stat-val">Premiadas</span></div>
+      <div class="cantera-stat"><span>Identidad</span><span class="cantera-stat-val">Garra</span></div>
+      <div class="cantera-stat"><span>Capacidad técnica</span><span class="cantera-stat-val">★★★★</span></div>
+      <div class="cantera-stat"><span>Linaje italiano</span><span class="cantera-stat-val">Alto</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- DIASPORA -->
+<section id="diaspora" class="diaspora-section">
+  <div class="section-header">
+    <div class="section-num">04</div>
+    <div class="section-title-block">
+      <div class="section-kicker">El terreno fértil · La diáspora italiana</div>
+      <h2 class="section-title">Argentina, la otra Italia</h2>
+      <p class="section-subtitle">Después de Italia, ningún país tiene tantos italianos como Argentina. La materia prima humana, cultural y emocional ya está aquí: solo hace falta canalizarla hacia el fútbol.</p>
+    </div>
+  </div>
+
+  <div class="diaspora-grid">
+    <div>
+      <div class="big-stat">
+        <div class="big-stat-num">25<span class="small">M</span></div>
+        <div class="big-stat-label">Argentinos con ascendencia italiana</div>
+        <div class="budget-period">62% de la población argentina</div>
+      </div>
+    </div>
+    <div>
+      <div class="diaspora-mini-grid">
+        <div class="mini-stat">
+          <div class="mini-stat-num">1.5M</div>
+          <div class="mini-stat-label">Ya tienen ciudadanía italiana<br>(la mayor comunidad fuera de Italia)</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-num">780K</div>
+          <div class="mini-stat-label">Habilitados para votar<br>en elecciones italianas</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-num">30K</div>
+          <div class="mini-stat-label">Nuevas ciudadanías reconocidas en Argentina solo en 2024</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-num">63%</div>
+          <div class="mini-stat-label">Tasa de participación electoral<br>(promedio mundial: 44%)</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-num">300K</div>
+          <div class="mini-stat-label">Votaron en últimas elecciones italianas desde Argentina</div>
+        </div>
+        <div class="mini-stat">
+          <div class="mini-stat-num">12</div>
+          <div class="mini-stat-label">Diputados y senadores que representan al voto exterior italiano</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- STAKEHOLDERS -->
+<section id="stakeholders">
+  <div class="section-header">
+    <div class="section-num">05</div>
+    <div class="section-title-block">
+      <div class="section-kicker">Mapa de actores · Win-win sistémico</div>
+      <h2 class="section-title">Análisis de stakeholders</h2>
+      <p class="section-subtitle">Cada actor del proyecto obtiene un beneficio concreto y medible. La sostenibilidad del programa depende de que ninguna pieza pierda; al contrario, todas ganan exponencialmente.</p>
+    </div>
+  </div>
+
+  <div class="stakeholders-grid">
+    <!-- Gobierno Italiano -->
+    <div class="stakeholder-card">
+      <div class="stakeholder-header">
+        <div class="stakeholder-icon" style="background:linear-gradient(135deg, var(--tricolore-green), #4FB373); color:#fff">🏛</div>
+        <div>
+          <div class="stakeholder-name">Gobierno Italiano</div>
+          <div class="stakeholder-role">Sponsor · Funding principal</div>
+        </div>
+      </div>
+      <h5>Aporta</h5>
+      <ul class="stakeholder-list">
+        <li>Financiación principal vía FIGC y Ministerio de Asuntos Exteriores</li>
+        <li>Facilitación de trámites de ciudadanía para los seleccionados</li>
+        <li>Convenios institucionales con clubes europeos</li>
+      </ul>
+      <h5>Obtiene</h5>
+      <ul class="stakeholder-list">
+        <li>Renacimiento deportivo de la Azzurra a mediano plazo</li>
+        <li>Soft-power y posicionamiento cultural en Sudamérica</li>
+        <li>Captación masiva de votantes italianos en el exterior</li>
+        <li>Rédito político directo del partido de Meloni</li>
+      </ul>
+    </div>
+
+    <!-- FIGC -->
+    <div class="stakeholder-card">
+      <div class="stakeholder-header">
+        <div class="stakeholder-icon" style="background:var(--azzurro-deep); color:var(--gold)">⚽</div>
+        <div>
+          <div class="stakeholder-name">FIGC · Federazione</div>
+          <div class="stakeholder-role">Owner deportivo del programa</div>
+        </div>
+      </div>
+      <h5>Aporta</h5>
+      <ul class="stakeholder-list">
+        <li>Currícula técnica, scouts oficiales, DT certificados</li>
+        <li>Acceso a infraestructura europea (Coverciano, etc.)</li>
+        <li>Convocatoria oficial a selecciones juveniles Sub-15, Sub-17, Sub-19, Sub-21</li>
+      </ul>
+      <h5>Obtiene</h5>
+      <ul class="stakeholder-list">
+        <li>Pipeline garantizado de talento en todas las edades</li>
+        <li>Reducción de dependencia de la Serie A en formación</li>
+        <li>Identidad táctica integrada con la escuela italiana desde la niñez</li>
+        <li>Reposicionamiento como innovador global en cantera</li>
+      </ul>
+    </div>
+
+    <!-- Clubes Argentinos -->
+    <div class="stakeholder-card">
+      <div class="stakeholder-header">
+        <div class="stakeholder-icon" style="background:linear-gradient(135deg, var(--argento-blue), var(--azzurro)); color:#fff">🇦🇷</div>
+        <div>
+          <div class="stakeholder-name">Clubes Argentinos</div>
+          <div class="stakeholder-role">Sede operativa · Cantera</div>
+        </div>
+      </div>
+      <h5>Aporta</h5>
+      <ul class="stakeholder-list">
+        <li>Predios deportivos, infraestructura, scouting local</li>
+        <li>Cuerpo técnico formador y experiencia en juveniles</li>
+        <li>Acceso a su red de captación regional</li>
+      </ul>
+      <h5>Obtiene</h5>
+      <ul class="stakeholder-list">
+        <li>Revalorización de mercado de sus juveniles (+30-50%)</li>
+        <li>Vidriera directa a clubes europeos italianos (Inter, Milán, Juventus, Roma)</li>
+        <li>Ingresos por sponsoreo del proyecto y derechos formativos</li>
+        <li>Mejora de instalaciones financiada por el programa</li>
+        <li>Convenios de hermanamiento con clubes Serie A</li>
+      </ul>
+    </div>
+
+    <!-- Padres y Jugadores -->
+    <div class="stakeholder-card">
+      <div class="stakeholder-header">
+        <div class="stakeholder-icon" style="background:linear-gradient(135deg, var(--gold), var(--gold-deep)); color:#fff">👨‍👩‍👦</div>
+        <div>
+          <div class="stakeholder-name">Familias y Jugadores</div>
+          <div class="stakeholder-role">Beneficiarios directos</div>
+        </div>
+      </div>
+      <h5>Aporta</h5>
+      <ul class="stakeholder-list">
+        <li>Talento, esfuerzo y compromiso a largo plazo</li>
+        <li>Documentación de linaje italiano</li>
+        <li>Compromiso identitario con representar a Italia</li>
+      </ul>
+      <h5>Obtiene</h5>
+      <ul class="stakeholder-list">
+        <li>Becas integrales: entrenamiento, educación, salud</li>
+        <li>Tramitación gratuita de la ciudadanía italiana</li>
+        <li>Viajes anuales a Italia: stages, clínicas, torneos</li>
+        <li>Acceso a clubes europeos sin cupo de extranjeros</li>
+        <li>Posibilidad de vestir la camiseta de Italia en Mundial</li>
+        <li>Apoyo psicológico y educativo familiar</li>
+      </ul>
+    </div>
+
+    <!-- Clubes Europeos -->
+    <div class="stakeholder-card">
+      <div class="stakeholder-header">
+        <div class="stakeholder-icon" style="background:var(--ink); color:var(--gold)">🇮🇹</div>
+        <div>
+          <div class="stakeholder-name">Clubes Italianos · Serie A</div>
+          <div class="stakeholder-role">Destinatarios finales</div>
+        </div>
+      </div>
+      <h5>Aporta</h5>
+      <ul class="stakeholder-list">
+        <li>Cupos en sus equipos juveniles para stages</li>
+        <li>Scouts visitantes en Argentina cada temporada</li>
+        <li>Pre-acuerdos de transferencia con derechos preferenciales</li>
+      </ul>
+      <h5>Obtiene</h5>
+      <ul class="stakeholder-list">
+        <li>Acceso preferencial a talento sin cupo de extranjero</li>
+        <li>Reducción de costos de fichajes (vs comprar a precio de mercado)</li>
+        <li>Jugadores ya formados en filosofía italiana</li>
+        <li>Sustituto al cierre del mercado oriundi de Brasil/Uruguay</li>
+      </ul>
+    </div>
+
+    <!-- Sponsors privados -->
+    <div class="stakeholder-card">
+      <div class="stakeholder-header">
+        <div class="stakeholder-icon" style="background:linear-gradient(135deg, var(--tricolore-red), #E85560); color:#fff">$</div>
+        <div>
+          <div class="stakeholder-name">Sponsors Corporativos</div>
+          <div class="stakeholder-role">Co-financiación · Marca</div>
+        </div>
+      </div>
+      <h5>Aporta</h5>
+      <ul class="stakeholder-list">
+        <li>Marcas italianas en Argentina: Fiat, Pirelli, Tim, Lavazza</li>
+        <li>Financiación de uniformes, equipamiento, viajes</li>
+        <li>Plataforma de visibilidad y marketing</li>
+      </ul>
+      <h5>Obtiene</h5>
+      <ul class="stakeholder-list">
+        <li>Asociación con causa de alto valor emocional binacional</li>
+        <li>Visibilidad en torneos juveniles y selecciones</li>
+        <li>ESG y RSE de alto impacto cultural</li>
+        <li>Activación de mercado italiano en Sudamérica</li>
+      </ul>
+    </div>
+  </div>
+</section>
+
+<!-- ESQUEMA DE INTERACCIONES -->
+<section id="operativa" class="flow-section">
+  <div class="section-header">
+    <div class="section-num">06</div>
+    <div class="section-title-block">
+      <div class="section-kicker">Esquema operativo · Cómo funciona</div>
+      <h2 class="section-title">Flujo del programa</h2>
+      <p class="section-subtitle">El sistema de captación, formación y proyección al mundial. Una estructura piramidal con feedback continuo entre Argentina e Italia.</p>
+    </div>
+  </div>
+
+  <div class="flow-container">
+    <h3>Diagrama de interacciones entre actores</h3>
+    <p class="section-subtitle">Mapa visual del flujo de talento, recursos económicos e influencia institucional.</p>
+
+    <svg viewBox="0 0 1200 700" xmlns="http://www.w3.org/2000/svg" style="width:100%; height:auto; margin-top:24px">
+      <defs>
+        <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#1A1A2E"/>
+        </marker>
+        <marker id="arrgreen" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#008C45"/>
+        </marker>
+        <marker id="arrred" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#CD212A"/>
+        </marker>
+        <marker id="arrblue" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="8" markerHeight="8" orient="auto">
+          <path d="M 0 0 L 10 5 L 0 10 z" fill="#0066A2"/>
+        </marker>
+        <linearGradient id="goldgrad" x1="0%" y1="0%" x2="100%" y2="0%">
+          <stop offset="0%" stop-color="#8B6F2E"/>
+          <stop offset="100%" stop-color="#C9A961"/>
+        </linearGradient>
+      </defs>
+
+      <!-- TOP: Gov Italiano + FIGC -->
+      <g>
+        <rect x="60" y="40" width="240" height="90" rx="6" fill="#003D6B"/>
+        <rect x="60" y="40" width="240" height="6" fill="#008C45"/>
+        <rect x="60" y="46" width="240" height="6" fill="#fff"/>
+        <rect x="60" y="52" width="240" height="6" fill="#CD212A"/>
+        <text x="180" y="92" text-anchor="middle" fill="#C9A961" font-family="Bodoni Moda, serif" font-size="20" font-weight="700">GOBIERNO ITALIANO</text>
+        <text x="180" y="112" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="11">Meloni · Tajani · FIGC</text>
+      </g>
+
+      <g>
+        <rect x="900" y="40" width="240" height="90" rx="6" fill="#1A1A2E"/>
+        <rect x="900" y="40" width="240" height="3" fill="url(#goldgrad)"/>
+        <text x="1020" y="80" text-anchor="middle" fill="#C9A961" font-family="Bodoni Moda, serif" font-size="20" font-weight="700">CLUBES SERIE A</text>
+        <text x="1020" y="102" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="11">Inter · Milán · Juventus · Roma</text>
+        <text x="1020" y="118" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="11">Atalanta · Napoli · Lazio</text>
+      </g>
+
+      <!-- CENTER: Sede Operativa -->
+      <g>
+        <rect x="450" y="280" width="300" height="130" rx="8" fill="#fff" stroke="#0066A2" stroke-width="3"/>
+        <rect x="450" y="280" width="300" height="6" fill="#0066A2"/>
+        <text x="600" y="320" text-anchor="middle" fill="#1A1A2E" font-family="Bodoni Moda, serif" font-size="22" font-weight="700">SEDE OPERATIVA</text>
+        <text x="600" y="345" text-anchor="middle" fill="#0066A2" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="2">PROGETTO AZZURRA</text>
+        <text x="600" y="370" text-anchor="middle" fill="#3D3D4E" font-family="Inter, sans-serif" font-size="12">Coordinación técnica · administrativa</text>
+        <text x="600" y="388" text-anchor="middle" fill="#3D3D4E" font-family="Inter, sans-serif" font-size="12">Predio club anfitrión + Centros regionales</text>
+      </g>
+
+      <!-- LEFT: Clubes Argentinos -->
+      <g>
+        <rect x="60" y="280" width="240" height="130" rx="6" fill="#74ACDF"/>
+        <text x="180" y="320" text-anchor="middle" fill="#fff" font-family="Bodoni Moda, serif" font-size="18" font-weight="700">CLUBES ARGENTINOS</text>
+        <text x="180" y="345" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="11">River · Boca · Vélez · Racing</text>
+        <text x="180" y="362" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="11">Independiente · Newell's · Central</text>
+        <text x="180" y="379" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="11">Estudiantes · Lanús · San Lorenzo</text>
+      </g>
+
+      <!-- RIGHT: Sponsors -->
+      <g>
+        <rect x="900" y="280" width="240" height="130" rx="6" fill="#CD212A"/>
+        <text x="1020" y="320" text-anchor="middle" fill="#fff" font-family="Bodoni Moda, serif" font-size="18" font-weight="700">SPONSORS</text>
+        <text x="1020" y="345" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="11">Marcas italianas en Argentina</text>
+        <text x="1020" y="362" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="11">Fiat · Pirelli · Lavazza · TIM</text>
+        <text x="1020" y="379" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="11">Banca Intesa · Generali · Diadora</text>
+      </g>
+
+      <!-- BOTTOM: Cantera -->
+      <g>
+        <rect x="60" y="540" width="240" height="120" rx="6" fill="#008C45"/>
+        <text x="180" y="580" text-anchor="middle" fill="#fff" font-family="Bodoni Moda, serif" font-size="18" font-weight="700">CHICOS ITALO-ARG</text>
+        <text x="180" y="605" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="11">Sub-9 · Sub-11 · Sub-13</text>
+        <text x="180" y="622" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="11">Sub-15 · Sub-17 · Sub-19</text>
+        <text x="180" y="643" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="11">Varones + Mujeres</text>
+      </g>
+
+      <g>
+        <rect x="450" y="540" width="300" height="120" rx="6" fill="#C9A961"/>
+        <text x="600" y="580" text-anchor="middle" fill="#1A1A2E" font-family="Bodoni Moda, serif" font-size="20" font-weight="700">SELEZIONI AZZURRE</text>
+        <text x="600" y="605" text-anchor="middle" fill="#1A1A2E" font-family="Inter, sans-serif" font-size="11">Sub-17 · Sub-19 · Sub-21</text>
+        <text x="600" y="622" text-anchor="middle" fill="#1A1A2E" font-family="Inter, sans-serif" font-size="11">Femminile · Mayor</text>
+        <text x="600" y="643" text-anchor="middle" fill="#1A1A2E" font-family="JetBrains Mono, monospace" font-size="11" letter-spacing="1">↓ MUNDIAL 2030 / 2034</text>
+      </g>
+
+      <g>
+        <rect x="900" y="540" width="240" height="120" rx="6" fill="#1A1A2E"/>
+        <text x="1020" y="580" text-anchor="middle" fill="#C9A961" font-family="Bodoni Moda, serif" font-size="18" font-weight="700">FAMILIAS</text>
+        <text x="1020" y="605" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="11">Padres con linaje italiano</text>
+        <text x="1020" y="622" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="11">Ciudadanía · Becas · Viajes</text>
+        <text x="1020" y="643" text-anchor="middle" fill="#fff" font-family="Inter, sans-serif" font-size="11">Voto exterior italiano</text>
+      </g>
+
+      <!-- ARROWS -->
+      <!-- Gov → Sede (funding) -->
+      <line x1="180" y1="135" x2="540" y2="278" stroke="#008C45" stroke-width="2.5" marker-end="url(#arrgreen)"/>
+      <text x="320" y="200" fill="#008C45" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">€ FUNDING</text>
+
+      <!-- Sede → Serie A (talento) -->
+      <line x1="755" y1="320" x2="895" y2="100" stroke="#C9A961" stroke-width="2.5" marker-end="url(#arr)"/>
+      <text x="850" y="200" fill="#C9A961" font-family="JetBrains Mono, monospace" font-size="10" font-weight="600">TALENTO →</text>
+
+      <!-- Sede ↔ Clubes Arg -->
+      <line x1="450" y1="345" x2="305" y2="345" stroke="#0066A2" stroke-width="2.5" marker-end="url(#arrblue)"/>
+      <line x1="305" y1="365" x2="448" y2="365" stroke="#0066A2" stroke-width="2.5" marker-end="url(#arrblue)"/>
+      <text x="378" y="338" text-anchor="middle" fill="#0066A2" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">CONVENIO</text>
+      <text x="378" y="380" text-anchor="middle" fill="#0066A2" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">FORMACIÓN</text>
+
+      <!-- Sponsors → Sede -->
+      <line x1="895" y1="345" x2="752" y2="345" stroke="#CD212A" stroke-width="2.5" marker-end="url(#arrred)"/>
+      <text x="822" y="338" text-anchor="middle" fill="#CD212A" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">€ MARCAS</text>
+
+      <!-- Cantera → Clubes Arg → Sede -->
+      <line x1="180" y1="540" x2="180" y2="412" stroke="#1A1A2E" stroke-width="2" marker-end="url(#arr)"/>
+      <line x1="540" y1="412" x2="540" y2="540" stroke="#C9A961" stroke-width="2" marker-end="url(#arr)"/>
+      <line x1="660" y1="540" x2="660" y2="412" stroke="#C9A961" stroke-width="2" marker-end="url(#arr)"/>
+
+      <!-- Familias -->
+      <line x1="1020" y1="540" x2="1020" y2="412" stroke="#1A1A2E" stroke-width="2" marker-end="url(#arr)"/>
+      <text x="1035" y="475" fill="#1A1A2E" font-family="JetBrains Mono, monospace" font-size="9" font-weight="600">VOTO EXT.</text>
+
+      <!-- Selezioni → Mundial -->
+      <line x1="600" y1="660" x2="600" y2="688" stroke="#CD212A" stroke-width="3" marker-end="url(#arrred)"/>
+
+      <!-- Legend -->
+      <g transform="translate(60,180)">
+        <rect width="240" height="80" fill="#F4EFE6" stroke="#1A1A2E" stroke-width="0.5"/>
+        <text x="12" y="20" font-family="JetBrains Mono, monospace" font-size="9" font-weight="700" fill="#1A1A2E" letter-spacing="2">LEYENDA</text>
+        <line x1="12" y1="35" x2="50" y2="35" stroke="#008C45" stroke-width="2"/>
+        <text x="58" y="39" font-family="Inter, sans-serif" font-size="11" fill="#1A1A2E">Flujo financiero</text>
+        <line x1="12" y1="52" x2="50" y2="52" stroke="#0066A2" stroke-width="2"/>
+        <text x="58" y="56" font-family="Inter, sans-serif" font-size="11" fill="#1A1A2E">Convenio institucional</text>
+        <line x1="12" y1="69" x2="50" y2="69" stroke="#C9A961" stroke-width="2"/>
+        <text x="58" y="73" font-family="Inter, sans-serif" font-size="11" fill="#1A1A2E">Flujo de talento</text>
+      </g>
+
+    </svg>
+  </div>
+</section>
+
+<!-- TIMELINE GANTT -->
+<section id="timeline" class="gantt-section">
+  <div class="section-header">
+    <div class="section-num">07</div>
+    <div class="section-title-block">
+      <div class="section-kicker">Diagrama de Gantt · Fases del proyecto</div>
+      <h2 class="section-title">Roadmap 2026 → 2034</h2>
+      <p class="section-subtitle">Ocho años divididos en cuatro fases. Diseño, captación, formación y proyección. Objetivo: una camada lista para representar a Italia en el Mundial 2030 y consagrarse en 2034.</p>
+    </div>
+  </div>
+
+  <div class="gantt-container">
+    <!-- Header con años y semestres -->
+    <div class="gantt-header">
+      <div></div>
+      <div class="gantt-header-cell year" style="grid-column: span 6">2026</div>
+      <div class="gantt-header-cell year" style="grid-column: span 6">2027</div>
+      <div class="gantt-header-cell year" style="grid-column: span 6">2028</div>
+      <div class="gantt-header-cell year" style="grid-column: span 6">2029</div>
+      <div class="gantt-header-cell year" style="grid-column: span 6">2030</div>
+      <div class="gantt-header-cell year" style="grid-column: span 6">2031</div>
+      <div class="gantt-header-cell year" style="grid-column: span 6">2032</div>
+      <div class="gantt-header-cell year" style="grid-column: span 6">2033-34</div>
+    </div>
+
+    <!-- FASE 1: Diseño -->
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase">F1</span>Acuerdos institucionales</div>
+      <div class="gantt-bar" style="grid-column: 2 / span 4"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase">F1</span>Constitución legal · Italia/Argentina</div>
+      <div class="gantt-bar" style="grid-column: 3 / span 5"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase">F1</span>Selección clubes anfitriones</div>
+      <div class="gantt-bar" style="grid-column: 4 / span 4"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase">F1</span>Diseño curricular FIGC</div>
+      <div class="gantt-bar" style="grid-column: 5 / span 4"></div>
+    </div>
+
+    <!-- FASE 2: Captación -->
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase f2">F2</span>Scouting masivo nacional</div>
+      <div class="gantt-bar f2" style="grid-column: 7 / span 18"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase f2">F2</span>Verificación linaje · Ciudadanía</div>
+      <div class="gantt-bar f2" style="grid-column: 8 / span 22"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase f2">F2</span>Apertura sede operativa</div>
+      <div class="gantt-bar f2" style="grid-column: 9 / span 3"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase f2">F2</span>Programa femenino</div>
+      <div class="gantt-bar f2" style="grid-column: 10 / span 38"></div>
+    </div>
+
+    <!-- FASE 3: Formación -->
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase f3">F3</span>Entrenamiento sistemático</div>
+      <div class="gantt-bar f3" style="grid-column: 11 / span 36"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase f3">F3</span>Stages anuales en Italia</div>
+      <div class="gantt-bar f3" style="grid-column: 13 / span 4"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase f3">F3</span>Stages anuales en Italia (2)</div>
+      <div class="gantt-bar f3" style="grid-column: 19 / span 4"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase f3">F3</span>Stages anuales en Italia (3)</div>
+      <div class="gantt-bar f3" style="grid-column: 25 / span 4"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase f3">F3</span>Convocatorias FIGC Sub-15/17</div>
+      <div class="gantt-bar f3" style="grid-column: 17 / span 32"></div>
+    </div>
+
+    <!-- FASE 4: Proyección -->
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase f4">F4</span>Transferencias a Serie A juvenil</div>
+      <div class="gantt-bar f4" style="grid-column: 23 / span 26"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase f4">F4</span>Convocatorias Sub-19 / Sub-21</div>
+      <div class="gantt-bar f4" style="grid-column: 27 / span 22"></div>
+    </div>
+    <div class="gantt-row">
+      <div class="gantt-task"><span class="gantt-phase f4">F4</span>Convocatorias Selección Mayor</div>
+      <div class="gantt-bar f4" style="grid-column: 33 / span 16"></div>
+    </div>
+    <div class="gantt-row" style="border-bottom:none">
+      <div class="gantt-task"><span class="gantt-phase f4">F4</span><strong>Mundial 2030 · 2034</strong></div>
+      <div class="gantt-bar f4" style="grid-column: 30 / span 1; background:var(--gold)"></div>
+      <div class="gantt-bar f4" style="grid-column: 48 / span 1; background:var(--gold)"></div>
+    </div>
+  </div>
+
+  <!-- Hitos clave -->
+  <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:24px; margin-top:48px">
+    <div style="padding:32px; background:rgba(0,102,162,0.15); border-left:4px solid var(--azzurro)">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--azzurro-light); margin-bottom:8px">FASE 1 · 2026-2027</div>
+      <h4 style="font-family:'Bodoni Moda',serif; font-size:24px; color:var(--paper); margin-bottom:12px">Diseño & Acuerdos</h4>
+      <p style="font-size:13px; color:rgba(244,239,230,0.7); line-height:1.5">Cierre de convenios FIGC, gobierno italiano y clubes argentinos. Constitución legal. Currícula y staff.</p>
+    </div>
+    <div style="padding:32px; background:rgba(0,140,69,0.15); border-left:4px solid var(--tricolore-green)">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:#4FB373; margin-bottom:8px">FASE 2 · 2027-2029</div>
+      <h4 style="font-family:'Bodoni Moda',serif; font-size:24px; color:var(--paper); margin-bottom:12px">Captación masiva</h4>
+      <p style="font-size:13px; color:rgba(244,239,230,0.7); line-height:1.5">Scouting nacional. Verificación de linaje. 800-1.000 chicos en programa. Lanzamiento femenino.</p>
+    </div>
+    <div style="padding:32px; background:rgba(201,169,97,0.15); border-left:4px solid var(--gold)">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:var(--gold); margin-bottom:8px">FASE 3 · 2028-2032</div>
+      <h4 style="font-family:'Bodoni Moda',serif; font-size:24px; color:var(--paper); margin-bottom:12px">Formación intensiva</h4>
+      <p style="font-size:13px; color:rgba(244,239,230,0.7); line-height:1.5">Entrenamiento sistemático. Stages anuales en Italia. Primeras convocatorias Sub-15/17/19 FIGC.</p>
+    </div>
+    <div style="padding:32px; background:rgba(205,33,42,0.15); border-left:4px solid var(--tricolore-red)">
+      <div style="font-family:'JetBrains Mono',monospace; font-size:10px; letter-spacing:0.2em; color:#E85560; margin-bottom:8px">FASE 4 · 2030-2034</div>
+      <h4 style="font-family:'Bodoni Moda',serif; font-size:24px; color:var(--paper); margin-bottom:12px">Proyección & Mundial</h4>
+      <p style="font-size:13px; color:rgba(244,239,230,0.7); line-height:1.5">Transferencias a Serie A. Convocatoria Mayor. Disputa Mundial 2030 con primer núcleo del programa. Plenitud 2034.</p>
+    </div>
+  </div>
+</section>
+
+<!-- BUDGET -->
+<section id="budget">
+  <div class="section-header">
+    <div class="section-num">08</div>
+    <div class="section-title-block">
+      <div class="section-kicker">Inversión & Presupuesto · 8 años</div>
+      <h2 class="section-title">Estructura financiera</h2>
+      <p class="section-subtitle">Presupuesto total estimado para el ciclo completo 2026-2034. Financiación tripartita: Estado italiano (60%), sponsors privados (30%), revenue del propio programa (10%).</p>
+    </div>
+  </div>
+
+  <div class="budget-grid">
+    <div class="budget-total">
+      <div class="budget-total-num"><span class="budget-total-curr">€</span>120<span style="font-size:0.4em; vertical-align:middle">M</span></div>
+      <div class="budget-total-label">Inversión total proyectada</div>
+      <div class="budget-period">2026 · 2034 — 8 años</div>
+      <div style="margin-top:32px; padding-top:32px; border-top:1px solid rgba(26,26,46,0.1); display:grid; grid-template-columns:1fr 1fr 1fr; gap:16px">
+        <div>
+          <div style="font-family:'Bodoni Moda',serif; font-size:32px; font-weight:700; color:var(--tricolore-green)">60%</div>
+          <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px">Estado Italiano</div>
+        </div>
+        <div>
+          <div style="font-family:'Bodoni Moda',serif; font-size:32px; font-weight:700; color:var(--tricolore-red)">30%</div>
+          <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px">Sponsors</div>
+        </div>
+        <div>
+          <div style="font-family:'Bodoni Moda',serif; font-size:32px; font-weight:700; color:var(--azzurro-deep)">10%</div>
+          <div style="font-size:10px; letter-spacing:0.15em; text-transform:uppercase; color:var(--ink-soft); margin-top:4px">Self-revenue</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="budget-breakdown">
+      <h3>Distribución por categoría</h3>
+      <div class="budget-line">
+        <div class="budget-line-label">
+          <span class="budget-line-label-main">Salarios staff técnico</span>
+          <span class="budget-line-label-sub">DT, scouts, preparadores físicos, médicos, psicólogos</span>
+        </div>
+        <div class="budget-line-val">€32M</div>
+        <div class="budget-bar"><div class="budget-bar-fill" style="width:27%"></div></div>
+      </div>
+      <div class="budget-line">
+        <div class="budget-line-label">
+          <span class="budget-line-label-main">Becas integrales a jugadores</span>
+          <span class="budget-line-label-sub">Educación, alojamiento, alimentación, salud · 800 chicos</span>
+        </div>
+        <div class="budget-line-val">€28M</div>
+        <div class="budget-bar"><div class="budget-bar-fill" style="width:23%"></div></div>
+      </div>
+      <div class="budget-line">
+        <div class="budget-line-label">
+          <span class="budget-line-label-main">Viajes a Italia · Stages</span>
+          <span class="budget-line-label-sub">3 viajes anuales · 80-120 chicos por delegación</span>
+        </div>
+        <div class="budget-line-val">€18M</div>
+        <div class="budget-bar"><div class="budget-bar-fill" style="width:15%"></div></div>
+      </div>
+      <div class="budget-line">
+        <div class="budget-line-label">
+          <span class="budget-line-label-main">Infraestructura · clubes anfitriones</span>
+          <span class="budget-line-label-sub">Mejoras de predios, equipamiento, tecnología deportiva</span>
+        </div>
+        <div class="budget-line-val">€15M</div>
+        <div class="budget-bar"><div class="budget-bar-fill" style="width:12.5%"></div></div>
+      </div>
+      <div class="budget-line">
+        <div class="budget-line-label">
+          <span class="budget-line-label-main">Tramitación de ciudadanías</span>
+          <span class="budget-line-label-sub">Apoyo legal, traducciones, viajes consulares</span>
+        </div>
+        <div class="budget-line-val">€8M</div>
+        <div class="budget-bar"><div class="budget-bar-fill" style="width:7%"></div></div>
+      </div>
+      <div class="budget-line">
+        <div class="budget-line-label">
+          <span class="budget-line-label-main">Marketing y comunicación</span>
+          <span class="budget-line-label-sub">Posicionamiento, branding, eventos, prensa</span>
+        </div>
+        <div class="budget-line-val">€7M</div>
+        <div class="budget-bar"><div class="budget-bar-fill" style="width:6%"></div></div>
+      </div>
+      <div class="budget-line">
+        <div class="budget-line-label">
+          <span class="budget-line-label-main">Sede operativa · Administración</span>
+          <span class="budget-line-label-sub">Oficinas, IT, legal, gestión, contingencias</span>
+        </div>
+        <div class="budget-line-val">€6M</div>
+        <div class="budget-bar"><div class="budget-bar-fill" style="width:5%"></div></div>
+      </div>
+      <div class="budget-line">
+        <div class="budget-line-label">
+          <span class="budget-line-label-main">Programa femenino dedicado</span>
+          <span class="budget-line-label-sub">Captación y formación específica del fútbol femenino</span>
+        </div>
+        <div class="budget-line-val">€6M</div>
+        <div class="budget-bar"><div class="budget-bar-fill" style="width:5%"></div></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- POLITICA / MELLONI -->
+<section id="politica" class="political-section">
+  <div class="section-header">
+    <div class="section-num">09</div>
+    <div class="section-title-block">
+      <div class="section-kicker">Concepto clave · Rédito político</div>
+      <h2 class="section-title">El cálculo de Roma</h2>
+      <p class="section-subtitle">Sin apoyo del gobierno italiano el proyecto no es viable. Pero el gobierno italiano necesita este proyecto: la captación masiva de votantes ítalo-argentinos puede inclinar las próximas elecciones.</p>
+    </div>
+  </div>
+
+  <div class="melloni-card">
+    <div class="melloni-portrait">GM</div>
+    <div class="melloni-info">
+      <h3>Giorgia Meloni</h3>
+      <div class="melloni-info-role">Primera Ministra · Fratelli d'Italia · Líder de Hermanos d'Italia</div>
+      <p class="melloni-quote">
+        El proyecto se alinea con el discurso identitario del oficialismo: <em>"defender la italianidad en el mundo"</em>. La paradoja es elocuente: mientras Meloni endurece la ciudadanía por <em>ius sanguinis</em> en marzo de 2025, este programa selectivamente la facilita para los talentos que vestirán la Azzurra. Excepción virtuosa, no contradicción.
+      </p>
+    </div>
+  </div>
+
+  <div class="benefits-grid">
+    <div class="benefit-card">
+      <div class="benefit-num">01</div>
+      <h4>Captación de votos exterior</h4>
+      <p>Argentina aporta 780.000 votantes habilitados, la circunscripción más grande del exterior. Cada nuevo ciudadano italiano gestionado por el programa es un voto potencial. Las familias agradecidas voltean intención de voto.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">02</div>
+      <h4>Soft power cultural</h4>
+      <p>Italia recupera presencia en Sudamérica. Posicionamiento como nación que cuida a su diáspora, contraposición narrativa frente a la imagen restrictiva del decreto Tajani. Una historia épica para contar electoralmente.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">03</div>
+      <h4>Renacimiento azzurro</h4>
+      <p>Si Italia clasifica al Mundial 2030 con jugadores forjados en este proyecto, el oficialismo capitaliza el éxito. <em>"Trajimos a Italia de vuelta al fútbol mundial"</em>. Capital político inmenso ante elecciones europeas.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">04</div>
+      <h4>Eje diplomático</h4>
+      <p>El proyecto se inscribe en una agenda mayor: Argentina-Italia como aliados estratégicos. Convenios paralelos en comercio, energía y migración cualificada. Un proyecto deportivo que abre múltiples puertas geopolíticas.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">05</div>
+      <h4>Respuesta a la crítica</h4>
+      <p>Las restricciones del decreto Tajani de 2025 generaron malestar entre 60.000 argentinos bisnietos de italianos. Este programa actúa como "compensación simbólica": Italia <em>elige</em> a sus descendientes más prometedores. Reparación narrativa.</p>
+    </div>
+    <div class="benefit-card">
+      <div class="benefit-num">06</div>
+      <h4>Vidriera de gestión</h4>
+      <p>Producto político concreto, medible, con narrativa épica y cobertura mediática garantizada. Cada convocatoria juvenil, cada gol, cada llegada al Mundial es una oportunidad de posicionamiento que dura ocho años. Inversión electoral de larga vida.</p>
+    </div>
+  </div>
+
+  <!-- Bloque adicional de oportunidades específicas -->
+  <div style="margin-top:80px; background:#fff; padding:48px; box-shadow:0 30px 80px var(--shadow); position:relative">
+    <div style="position:absolute; top:0; left:0; right:0; height:6px; background:linear-gradient(to right, var(--tricolore-green) 0% 33.33%, #fff 33.33% 66.66%, var(--tricolore-red) 66.66% 100%)"></div>
+
+    <h3 style="font-family:'Bodoni Moda',serif; font-size:36px; margin-bottom:8px">El cálculo electoral concreto</h3>
+    <p style="font-family:'Cormorant Garamond',serif; font-style:italic; color:var(--ink-soft); font-size:20px; margin-bottom:40px">Proyección de impacto del programa sobre el electorado italiano en Argentina.</p>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:48px">
+      <div>
+        <h4 style="font-family:'Bodoni Moda',serif; font-size:22px; color:var(--tricolore-red); margin-bottom:20px">Beneficiarios directos</h4>
+        <div style="padding:16px 0; border-bottom:1px solid rgba(26,26,46,0.1)">
+          <div style="display:flex; justify-content:space-between; align-items:baseline">
+            <span style="font-size:14px">Chicos en programa (8 años)</span>
+            <span style="font-family:'Bodoni Moda',serif; font-size:24px; font-weight:700; color:var(--azzurro-deep)">~1.000</span>
+          </div>
+        </div>
+        <div style="padding:16px 0; border-bottom:1px solid rgba(26,26,46,0.1)">
+          <div style="display:flex; justify-content:space-between; align-items:baseline">
+            <span style="font-size:14px">Padres + abuelos votantes</span>
+            <span style="font-family:'Bodoni Moda',serif; font-size:24px; font-weight:700; color:var(--azzurro-deep)">~5.000</span>
+          </div>
+        </div>
+        <div style="padding:16px 0; border-bottom:1px solid rgba(26,26,46,0.1)">
+          <div style="display:flex; justify-content:space-between; align-items:baseline">
+            <span style="font-size:14px">Familia extendida</span>
+            <span style="font-family:'Bodoni Moda',serif; font-size:24px; font-weight:700; color:var(--azzurro-deep)">~25.000</span>
+          </div>
+        </div>
+        <div style="padding:16px 0">
+          <div style="display:flex; justify-content:space-between; align-items:baseline">
+            <span style="font-size:14px">Comunidad afín movilizada</span>
+            <span style="font-family:'Bodoni Moda',serif; font-size:24px; font-weight:700; color:var(--azzurro-deep)">~80.000</span>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <h4 style="font-family:'Bodoni Moda',serif; font-size:22px; color:var(--tricolore-green); margin-bottom:20px">Impacto narrativo amplificado</h4>
+        <ul style="list-style:none; padding:0">
+          <li style="padding:12px 0; border-bottom:1px solid rgba(26,26,46,0.1); font-size:14px; line-height:1.6">
+            <strong style="color:var(--ink); font-weight:600">Cobertura mediática:</strong> Cada estreno juvenil de un argentino en Azzurra genera notas en Italia, Argentina y diáspora global.
+          </li>
+          <li style="padding:12px 0; border-bottom:1px solid rgba(26,26,46,0.1); font-size:14px; line-height:1.6">
+            <strong style="color:var(--ink); font-weight:600">Reactivación consular:</strong> El programa motiva a 100.000+ argentinos a iniciar trámite de ciudadanía, ampliando el padrón.
+          </li>
+          <li style="padding:12px 0; border-bottom:1px solid rgba(26,26,46,0.1); font-size:14px; line-height:1.6">
+            <strong style="color:var(--ink); font-weight:600">Influencer político:</strong> Visitas de Meloni o Tajani a Argentina con presentaciones del programa = activos de campaña inmediatos.
+          </li>
+          <li style="padding:12px 0; font-size:14px; line-height:1.6">
+            <strong style="color:var(--ink); font-weight:600">Identidad afín:</strong> El relato "Italia mira al sur" alinea con el votante italoamericano y con el vínculo Meloni-Milei en el plano regional.
+          </li>
+        </ul>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+  <div class="footer-grid">
+    <div>
+      <div class="footer-title">Forza Azzurri.<br>Forza Sudamerica.</div>
+      <p class="footer-tagline">
+        Un programa que construye campeones del mundo desde la cuna. Que devuelve a Italia su lugar entre los grandes. Que honra el lazo histórico entre dos naciones que comparten sangre, pasión y fútbol.
+      </p>
+    </div>
+    <div class="footer-col">
+      <h5>El proyecto</h5>
+      <ul>
+        <li>Master Plan v.1.0</li>
+        <li>Documento confidencial</li>
+        <li>2026 — 2034</li>
+        <li>120M Euros · 8 años</li>
+        <li>1.000 chicos en programa</li>
+      </ul>
+    </div>
+    <div class="footer-col">
+      <h5>Próximos pasos</h5>
+      <ul>
+        <li>Presentación FIGC</li>
+        <li>Convenio Cancillería italiana</li>
+        <li>Selección club anfitrión</li>
+        <li>Lanzamiento público Q3 2026</li>
+        <li>Captación inicial 2027</li>
+      </ul>
+    </div>
+  </div>
+  <div class="footer-bottom">
+    <span>PROGETTO AZZURRA · ARGENTINA</span>
+    <span>DOCUMENTO ESTRATÉGICO · 2026</span>
+  </div>
+</footer>
+
+</body>
+</html>
